@@ -486,3 +486,32 @@ vector<vector<int>> subsetsWithDup(vector<int>& nums) {
     return ans;
 
 }
+
+
+// Combination sum three
+vector<vector<int>> combinationSumThree(int k, int n) {
+
+    vector<vector<int>> ans;
+    vector<int> current;
+
+    function<void(int)> generate = [&](int start) {
+
+        int sum = 0;
+        for (int i = 0; i < current.size(); i++) sum += current[i];
+        if (current.size() >= k) {
+            if (sum == n) ans.push_back(current);
+            return;
+        }
+
+        for (int i = start; i <= min(n, 9); i++) {
+            current.push_back(i);
+            generate(i + 1);
+            current.pop_back();
+        }
+
+        };
+
+    generate(1);
+    return ans;
+
+}

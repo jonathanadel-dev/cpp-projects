@@ -183,3 +183,4 @@ bool checkSubsequenceSum(vector<int>& nums, int k);
 vector<string> generateBinaryStrings(int n);
 vector<vector<int>> combinationSum2(vector<int>& candidates, int target);
 vector<vector<int>> subsetsWithDup(vector<int>& nums);
+vector<vector<int>> combinationSumThree(int k, int n);
