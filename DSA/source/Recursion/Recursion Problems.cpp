@@ -423,3 +423,66 @@ vector<string> generateBinaryStrings(int n) {
     return ans;
 
 }
+
+
+// Combination sum two
+vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
+
+    sort(candidates.begin(), candidates.end());
+    vector<vector<int>> ans;
+    vector<int> current;
+
+    function<void(int)> generate = [&](int start) {
+
+        int sum = 0;
+        bool isTarget = false;
+        for (int i = 0; i < current.size(); i++) {
+            sum += current[i];
+            if (sum == target) {
+                ans.push_back(current);
+                return;
+            }
+            if (sum > target) return;
+        }
+
+        for (int i = start; i < candidates.size(); i++) {
+            if (i > start && candidates[i] == candidates[i - 1]) continue;
+            current.push_back(candidates[i]);
+            generate(i + 1);
+            current.pop_back();
+        }
+
+        };
+
+    generate(0);
+    return ans;
+
+}
+
+
+// Subset with duuplicates
+vector<vector<int>> subsetsWithDup(vector<int>& nums) {
+
+    sort(nums.begin(), nums.end());
+    vector<vector<int>> ans;
+    vector<int> current;
+
+    function<void(int)> generate = [&](int start) {
+
+        ans.push_back(current);
+
+        if (start >= nums.size()) return;
+
+        for (int i = start; i < nums.size(); i++) {
+            if (i > start && (nums[i] == nums[i - 1])) continue;
+            current.push_back(nums[i]);
+            generate(i + 1);
+            current.pop_back();
+        }
+
+        };
+
+    generate(0);
+    return ans;
+
+}
