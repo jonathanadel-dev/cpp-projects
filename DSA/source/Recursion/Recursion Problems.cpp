@@ -515,3 +515,34 @@ vector<vector<int>> combinationSumThree(int k, int n) {
     return ans;
 
 }
+
+
+// Partition
+vector<vector<string>> partition(string s) {
+
+    int n = s.size();
+    vector<vector<bool>> pal(n, vector<bool>(n, false));
+    for (int i = n - 1; i >= 0; i--)
+        for (int j = i; j < n; j++)
+            pal[i][j] = s[i] == s[j] && (j - i < 2 || pal[i + 1][j - 1]);
+
+    vector<vector<string>> ans;
+    vector<string> path;
+
+    function<void(int)> generate = [&](int start) {
+        if (start >= n) {
+            ans.push_back(path);
+            return;
+        }
+        for (int end = start; end < n; end++) {
+            if (!pal[start][end]) continue;
+            path.push_back(s.substr(start, end - start + 1));
+            generate(end + 1);
+            path.pop_back();
+        }
+        };
+
+    generate(0);
+    return ans;
+
+};
