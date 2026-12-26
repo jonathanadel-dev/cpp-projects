@@ -647,3 +647,63 @@ vector<vector<string>> solveNQueens(int n) {
     return ans;
 
 }
+
+
+// Find path
+vector<string> findPath(vector<vector<int> >& grid) {
+
+    vector<string> ans;
+    string current;
+    int n = grid.size();
+
+    function<void(int, int)> traverse = [&](int r, int c) {
+
+
+        if (grid[r][c] == 0) return;
+        if (r == n - 1 && c == n - 1) {
+            ans.push_back(current);
+            return;
+        }
+
+        // Up
+        if (r > 0 && grid[r - 1][c] == 1) {
+            current.push_back('U');
+            grid[r][c] = '#';
+            traverse(r - 1, c);
+            grid[r][c] = 1;
+            current.pop_back();
+        }
+
+        // Down
+        if (r < n - 1 && grid[r + 1][c] == 1) {
+            current.push_back('D');
+            grid[r][c] = '#';
+            traverse(r + 1, c);
+            grid[r][c] = 1;
+            current.pop_back();
+        }
+
+        // Right
+        if (c < n - 1 && grid[r][c + 1] == 1) {
+            current.push_back('R');
+            grid[r][c] = '#';
+            traverse(r, c + 1);
+            grid[r][c] = 1;
+            current.pop_back();
+        }
+
+        // Left
+        if (c > 0 && grid[r][c - 1] == 1) {
+            current.push_back('L');
+            grid[r][c] = '#';
+            traverse(r, c - 1);
+            grid[r][c] = 1;
+            current.pop_back();
+        }
+
+    };
+
+    traverse(0, 0);
+    return ans;
+
+}

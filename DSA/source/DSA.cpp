@@ -15,18 +15,14 @@ using namespace std;
 int main()
 {
 
-	stack<int> st;
-	st.push(1);
-	st.push(2);
-	st.push(3);
-	st.push(4);
-	st.push(5);
-	
-	reverseStack(st);
+	vector<vector<int>> grid = { { 1, 0, 0, 0 },{ 1, 1, 0, 1 },{ 1, 1, 0, 0 },{ 0, 1, 1, 1 } };
 
-	for (int i = 0; i < 5; i++) {
-		cout << st.top() << " ";
-		st.pop();
+	vector<string> ans = findPath(grid);
+
+	//cout << ans.size();
+
+	for (auto a : ans) {
+		cout << a << endl;
 	}
 
 }

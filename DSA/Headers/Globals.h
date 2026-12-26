@@ -187,3 +187,4 @@ vector<vector<int>> combinationSumThree(int k, int n);
 vector<vector<string>> partition(string s);
 bool wordExist(vector<vector<char>>& board, string word);
 vector<vector<string>> solveNQueens(int n);
+vector<string> findPath(vector<vector<int> >& grid);
