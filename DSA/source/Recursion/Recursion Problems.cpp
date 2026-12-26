@@ -593,3 +593,57 @@ bool wordExist(vector<vector<char>>& board, string word) {
     return found;
 
 }
+
+
+// Solve queens
+vector<vector<string>> solveNQueens(int n) {
+
+    vector<vector<string>> ans;
+    vector<string> current;
+
+    function<void(int)> generate = [&](int currentRow) {
+
+        if (currentRow >= n) {
+            ans.push_back(current);
+            return;
+        }
+
+        for (int j = 0; j < n; j++) {
+
+            // Set
+            string row = "";
+            for (int k = 0; k < n; k++) {
+                if (k == j) row.push_back('Q');
+                else row.push_back('.');
+            }
+
+
+            // Check
+            bool isContinue = false;
+            for (int k = 0; k < currentRow; k++) {
+                string prevRow = current[k];
+                if (
+                    prevRow[j] == 'Q' |
+                    (currentRow + j - k < n && prevRow[currentRow + j - k] == 'Q') |
+                    (j - currentRow + k >= 0 && prevRow[j - currentRow + k] == 'Q')
+                    ) {
+                    isContinue = true;
+                    break;
+                }
+            }
+            if (isContinue) continue;
+
+
+            // Push and next row
+            current.push_back(row);
+            generate(currentRow + 1);
+            current.pop_back();
+
+        }
+
+        };
+
+    generate(0);
+    return ans;
+
+}
