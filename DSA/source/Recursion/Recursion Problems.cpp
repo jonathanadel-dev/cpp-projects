@@ -546,3 +546,50 @@ vector<vector<string>> partition(string s) {
     return ans;
 
 };
+
+
+// Word exists
+bool wordExist(vector<vector<char>>& board, string word) {
+
+    string current = "";
+    bool found = false;
+
+    function<void(int, int)> search = [&](int i, int j) {
+
+        if (found) return;
+        if (board[i][j] != word[current.size()]) return;
+
+        char c = board[i][j];
+        current.push_back(c);
+        if (current.size() == word.size()) {
+            found = true;
+            current.pop_back();
+            board[i][j] = c;
+            return;
+        }
+        board[i][j] = '-';
+
+        // Right
+        if (j < board[i].size() - 1 && board[i][j + 1] != '-') search(i, j + 1);
+
+        // Left
+        if (j > 0 && board[i][j - 1] != '-') search(i, j - 1);
+
+        // Up
+        if (i > 0 && board[i - 1][j] != '-') search(i - 1, j);
+
+        // Down
+        if (i < board.size() - 1 && board[i + 1][j] != '-') search(i + 1, j);
+
+        current.pop_back();
+        board[i][j] = c;
+
+        };
+
+    for (int i = 0; i < board.size(); i++)
+        for (int j = 0; j < board[i].size(); j++)
+            search(i, j);
+
+    return found;
+
+}
